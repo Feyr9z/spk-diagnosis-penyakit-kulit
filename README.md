@@ -4,7 +4,8 @@ A web-based clinical decision support system (DSS) built for **Ermust Clinic** t
 
 ## Screenshots
 
-_Screenshots coming soon._
+![SPK SAW Dashboard](docs/screenshots/dashboard.png)
+![Skin Disease Diagnosis Form](docs/screenshots/diagnosis.png)
 
 ## Features
 
