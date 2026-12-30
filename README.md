@@ -1,72 +1,46 @@
-# SPK Diagnosis Penyakit Kulit — Ermust Clinic
+# Skin Disease Diagnosis Decision Support System (SAW) — Ermust Clinic
 
-Aplikasi web untuk membantu diagnosis penyakit kulit menggunakan metode **Simple Additive Weighting (SAW)**.
+A web-based clinical decision support system (DSS) built for **Ermust Clinic** to assist with skin disease diagnosis using the **Simple Additive Weighting (SAW)** multi-criteria method.
 
----
+## Screenshots
 
-## Persyaratan Sebelum Memulai
+_Screenshots coming soon._
 
-Sebelum menjalankan aplikasi ini, kamu hanya perlu menginstall **2 software** berikut:
+## Features
 
-### 1. Git
-Git digunakan untuk mengunduh kode aplikasi dari internet.
+- **SAW Diagnosis Engine**: Evaluate patient symptoms against weighted criteria to rank candidate skin diseases with transparent scoring details.
+- **Symptoms & Diseases Management**: Full CRUD management for skin disease records (`penyakit`) and clinical symptoms (`gejala`).
+- **Suitability Matrix (`nilai-kecocokan`)**: Batch matrix editor to configure suitability weights between symptoms and diseases.
+- **Diagnosis History**: Browse, inspect, and manage past patient diagnosis records.
+- **Role-Based Access & Account Security**: Super Admin and Admin roles (with Super Admin user management), plus profile and password updates.
 
-- **Windows / macOS**: Download di [git-scm.com](https://git-scm.com/downloads) → Install seperti software biasa.
-- **Linux**: Buka Terminal, ketik perintah berikut:
-  ```bash
-  sudo apt install git      # Ubuntu/Debian
-  sudo dnf install git      # Fedora
-  ```
+## Tech Stack
 
-### 2. Docker Desktop
-Docker adalah software yang menjalankan aplikasi ini secara otomatis tanpa perlu install PHP, MySQL, atau software lainnya secara manual.
+- **Backend**: PHP 8.2+, Laravel 12, Laravel Sanctum, Ziggy
+- **Frontend**: Vue 3, Inertia.js, Tailwind CSS, Lucide Icons, Vite
+- **Database**: MySQL 8.0
+- **Containerization**: Docker & Docker Compose (PHP-FPM + Nginx + MySQL)
 
-- **Windows**: Download di [docs.docker.com/desktop/windows](https://docs.docker.com/desktop/windows/install/)
-  > Saat install, pilih opsi **"Use WSL 2"** jika diminta.
-- **macOS**: Download di [docs.docker.com/desktop/mac](https://docs.docker.com/desktop/mac/install/)
-- **Linux**: Download di [docs.docker.com/desktop/linux](https://docs.docker.com/desktop/linux/install/)
+## Getting Started
 
-Setelah Docker Desktop terinstall, **pastikan Docker Desktop sudah dibuka dan berjalan** sebelum melanjutkan ke langkah berikutnya.
+### Prerequisites
+- Git
+- Docker & Docker Compose (Docker Desktop on Windows/macOS, or Docker Engine on Linux)
 
----
-
-## Cara Instalasi
-
-Buka **Terminal** (Linux/macOS) atau **Git Bash / PowerShell** (Windows), lalu ikuti langkah-langkah berikut satu per satu:
-
-### Langkah 1 — Unduh Aplikasi
-
+### 1. Clone and prepare environment
 ```bash
-git clone https://github.com/feyr9z/spk-diagnosis-penyakit-kulit.git
+git clone https://github.com/Feyr9z/spk-diagnosis-penyakit-kulit.git
 cd spk-diagnosis-penyakit-kulit
-```
-
-### Langkah 2 — Buat File Konfigurasi
-
-**Linux / macOS:**
-```bash
 cp .env.example .env
 ```
+The default values in `.env.example` are ready for the bundled Docker Compose setup.
 
-**Windows (PowerShell):**
-```powershell
-copy .env.example .env
-```
-
-> File `.env` berisi pengaturan aplikasi seperti nama database dan password. Nilai bawaannya sudah langsung bisa dipakai untuk menjalankan aplikasi secara lokal.
-
-### Langkah 3 — Jalankan Aplikasi
-
+### 2. Build and start containers
 ```bash
 docker compose up -d --build
 ```
 
-> Proses ini akan mengunduh semua komponen yang dibutuhkan secara otomatis. Pada pertama kali, membutuhkan waktu sekitar **3–10 menit** tergantung kecepatan internet.
-
-### Langkah 4 — Siapkan Database & Aset
-
-Jalankan perintah ini **satu per satu** secara berurutan:
-
+### 3. Install dependencies, run migrations, and build frontend assets
 ```bash
 docker compose exec app composer install
 docker compose exec app php artisan key:generate
@@ -75,56 +49,30 @@ docker compose exec app npm install
 docker compose exec app npm run build
 ```
 
-> Jika muncul error duplikasi data pada `migrate --seed`, itu normal karena data sudah pernah dibuat sebelumnya. Abaikan saja dan lanjutkan ke perintah berikutnya.
+### 4. Open the application
+Visit `http://localhost:8000` in your browser.
 
-### Langkah 5 — Buka Aplikasi
-
-Buka browser (Chrome, Firefox, dll.) dan ketik alamat berikut:
-
+To stop or restart containers later:
+```bash
+docker compose stop
+docker compose up -d
 ```
-http://localhost:8000
-```
 
----
-
-## Login Pertama Kali
+## Default Credentials
 
 | Role | Username | Password |
 |---|---|---|
 | Super Admin | `superadmin` | `password` |
 | Admin | `admin` | `password` |
 
-> **Penting:** Segera ganti password setelah login pertama kali melalui menu **Profil → Ubah Password**.
+> Change these default passwords after first login via **Profile → Change Password**.
+
+## Troubleshooting
+
+- **Port 8000 already in use**: Change `"8000:80"` to `"8080:80"` in `docker-compose.yml`, then open `http://localhost:8080`.
+- **Port 3308 already in use**: Change `"3308:3306"` to `"3309:3306"` in `docker-compose.yml`.
+- **Reset seeded accounts**: Run `docker compose exec app php artisan db:seed --class=UserSeeder --force`.
 
 ---
 
-## Cara Menyalakan & Mematikan Aplikasi
-
-Setelah instalasi selesai, kamu tidak perlu mengulang semua langkah di atas. Cukup gunakan perintah berikut:
-
-**Menyalakan aplikasi:**
-```bash
-docker compose up -d
-```
-
-**Mematikan aplikasi:**
-```bash
-docker compose stop
-```
-
----
-
-## Pemecahan Masalah Umum
-
-| Masalah | Solusi |
-|---|---|
-| Port 8000 sudah dipakai | Ganti baris `"8000:80"` menjadi `"8080:80"` di `docker-compose.yml`, lalu akses `http://localhost:8080` |
-| Port 3308 sudah dipakai | Ganti baris `"3308:3306"` menjadi `"3309:3306"` di `docker-compose.yml` |
-| Aplikasi tidak muncul setelah `docker compose up` | Tunggu 30 detik, kemudian refresh browser |
-| Lupa password login | Jalankan: `docker compose exec app php artisan db:seed --class=UserSeeder --force` |
-
----
-
-## Lisensi
-
-Aplikasi ini menggunakan lisensi [MIT](https://opensource.org/licenses/MIT).
+Built by Muhammad Arief Prasmari — https://prasmari.my.id
